@@ -146,6 +146,7 @@ export default function CollegeFilters({ onFilterChange, initialFilters }: Colle
         {sectionHeader("State", "state")}
         {!collapsed.state && (
           <select
+            title="Filter by state"
             value={state}
             onChange={(e) => handleStateChange(e.target.value)}
             className="w-full mt-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -212,6 +213,7 @@ export default function CollegeFilters({ onFilterChange, initialFilters }: Colle
         {sectionHeader("Sort By", "sort")}
         {!collapsed.sort && (
           <select
+            title="Sort colleges by"
             value={sortBy}
             onChange={(e) => handleSortChange(e.target.value)}
             className="w-full mt-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"

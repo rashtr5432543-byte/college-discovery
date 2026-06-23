@@ -71,13 +71,13 @@ export default function CollegeCard({ college, isLoading }: CollegeCardProps) {
                 ? "bg-blue-600 text-white border-blue-600"
                 : "border-gray-300 text-gray-600 hover:border-blue-400 hover:text-blue-600"
             } disabled:opacity-40 disabled:cursor-not-allowed`}
+            title="Compare college"
           >
-            <input
-              type="checkbox"
-              checked={selected}
-              readOnly
-              className="pointer-events-none"
-            />
+            <span className={`w-4 h-4 rounded border flex items-center justify-center text-[10px] ${
+              selected ? "bg-white border-white text-blue-600" : "border-gray-400 bg-transparent"
+            }`}>
+              {selected && "✓"}
+            </span>
             Compare
           </button>
           {!selected && !canAdd && (

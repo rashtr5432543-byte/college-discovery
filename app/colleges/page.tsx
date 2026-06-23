@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useCallback } from "react";
+import { Suspense, useState, useMemo, useCallback } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { COLLEGES } from "@/lib/mockData";
@@ -13,7 +13,7 @@ import { useCompareStore } from "@/store/compareStore";
 
 const PER_PAGE = 9;
 
-export default function CollegesPage() {
+function CollegesPageContent() {
   const searchParams = useSearchParams();
   const initialSearch = searchParams.get("search") || "";
 
@@ -220,5 +220,13 @@ export default function CollegesPage() {
         </div>
       )}
     </div>
+  );
+}
+
+export default function CollegesPage() {
+  return (
+    <Suspense fallback={<div className="max-w-7xl mx-auto px-4 py-8"><div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">{Array.from({ length: 6 }, (_, i) => <CollegeCardSkeleton key={i} />)}</div></div>}>
+      <CollegesPageContent />
+    </Suspense>
   );
 }
