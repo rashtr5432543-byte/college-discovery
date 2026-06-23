@@ -1,65 +1,124 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { COLLEGES } from "@/lib/mockData";
+import CollegeCard from "@/components/college/CollegeCard";
+
+const topColleges = [...COLLEGES].sort((a, b) => a.nirf_rank - b.nirf_rank).slice(0, 6);
+
+const howItWorks = [
+  {
+    icon: "🔍",
+    title: "Search",
+    description: "Browse our comprehensive database of top Indian engineering colleges and find the ones that match your preferences.",
+  },
+  {
+    icon: "📊",
+    title: "Compare",
+    description: "Select up to 3 colleges and compare them side by side across key metrics like fees, ratings, placements, and more.",
+  },
+  {
+    icon: "🎯",
+    title: "Predict",
+    description: "Enter your JEE rank and category to get personalized college predictions based on previous year cutoff data.",
+  },
+];
+
+const stats = [
+  { number: "20+", label: "Colleges" },
+  { number: "28", label: "States" },
+  { number: "50+", label: "Courses" },
+  { number: "1L+", label: "Students Helped" },
+];
 
 export default function Home() {
+  const [query, setQuery] = useState("");
+  const router = useRouter();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div>
+      <section className="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-20 px-4">
+        <div className="max-w-3xl mx-auto text-center">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">Find Your Dream College</h1>
+          <p className="text-lg md:text-xl text-blue-100 mb-8">
+            Discover, compare and predict colleges based on your JEE rank
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+          <div className="flex items-center bg-white rounded-xl overflow-hidden shadow-lg max-w-xl mx-auto">
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search for colleges..."
+              className="flex-1 px-5 py-4 text-gray-900 placeholder-gray-400 outline-none text-sm"
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && query.trim()) {
+                  router.push(`/colleges?search=${encodeURIComponent(query.trim())}`);
+                }
+              }}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            <button
+              type="button"
+              onClick={() => {
+                if (query.trim()) router.push(`/colleges?search=${encodeURIComponent(query.trim())}`);
+              }}
+              className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-4 text-sm transition-colors"
+            >
+              Search Colleges
+            </button>
+          </div>
         </div>
-      </main>
+      </section>
+
+      <section className="bg-white border-b border-gray-200">
+        <div className="max-w-5xl mx-auto px-4 py-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            {stats.map((stat) => (
+              <div key={stat.label}>
+                <p className="text-3xl md:text-4xl font-bold text-blue-600">{stat.number}</p>
+                <p className="text-sm text-gray-500 mt-1">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="max-w-7xl mx-auto px-4 py-16">
+        <h2 className="text-2xl font-bold text-gray-900 mb-8 text-center">Top Ranked Colleges by NIRF</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {topColleges.map((college) => (
+            <CollegeCard key={college.id} college={college} />
+          ))}
+        </div>
+        <div className="text-center mt-8">
+          <Link
+            href="/colleges"
+            className="inline-flex items-center px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors"
+          >
+            View All Colleges
+          </Link>
+        </div>
+      </section>
+
+      <section className="bg-white py-16 px-4">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-2xl font-bold text-gray-900 mb-10 text-center">How It Works</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {howItWorks.map((item) => (
+              <div key={item.title} className="text-center p-6">
+                <span className="text-5xl block mb-4">{item.icon}</span>
+                <h3 className="text-lg font-bold text-gray-900 mb-2">{item.title}</h3>
+                <p className="text-sm text-gray-500 leading-relaxed">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <footer className="border-t border-gray-200 py-6 text-center text-sm text-gray-400">
+        © 2024 CollegeDiscover. All rights reserved.
+      </footer>
     </div>
   );
 }
