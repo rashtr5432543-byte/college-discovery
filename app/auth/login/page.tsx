@@ -30,6 +30,7 @@ export default function LoginPage() {
 
     localStorage.setItem("token", token);
     localStorage.setItem("user", user);
+    window.dispatchEvent(new Event("userLoggedIn"));
 
     router.push("/");
   };

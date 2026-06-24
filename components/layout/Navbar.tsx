@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCompareStore } from "@/store/compareStore";
@@ -12,19 +12,30 @@ const links = [
   { href: "/predictor", label: "Predictor" },
 ];
 
-function getStoredUser(): { name: string; email: string } | null {
-  if (typeof window === "undefined") return null;
-  const raw = localStorage.getItem("user");
-  if (!raw) return null;
-  try { return JSON.parse(raw); } catch { return null; }
-}
-
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [user, setUser] = useState<{ name: string; email: string } | null>(getStoredUser);
+  const [user, setUser] = useState<{ name: string; email: string } | null>(null);
   const compareCount = useCompareStore((s) => s.selectedColleges.length);
+
+  useEffect(() => {
+    const handleAuth = () => {
+      const raw = localStorage.getItem("user");
+      if (raw) {
+        try { setUser(JSON.parse(raw)); } catch { setUser(null); }
+      } else {
+        setUser(null);
+      }
+    };
+    handleAuth();
+    window.addEventListener("userLoggedIn", handleAuth);
+    window.addEventListener("storage", handleAuth);
+    return () => {
+      window.removeEventListener("userLoggedIn", handleAuth);
+      window.removeEventListener("storage", handleAuth);
+    };
+  }, []);
 
   const handleLogout = () => {
     localStorage.removeItem("token");
