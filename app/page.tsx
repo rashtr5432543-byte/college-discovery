@@ -117,7 +117,7 @@ export default function Home() {
       </section>
 
       <footer className="border-t border-gray-200 py-6 text-center text-sm text-gray-400">
-        © 2024 CollegeDiscover. All rights reserved.
+        © 2026 CollegeDiscover. All rights reserved.
       </footer>
     </div>
   );
