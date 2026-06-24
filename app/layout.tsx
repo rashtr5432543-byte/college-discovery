@@ -10,6 +10,9 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "CollegeDiscover | Find Your Dream College",
   description: "Discover and compare top Indian colleges",
+  icons: {
+    icon: "/logo.png",
+  },
 };
 
 export default function RootLayout({
